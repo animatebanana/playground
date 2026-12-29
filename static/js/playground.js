@@ -48,17 +48,70 @@ function openFigure(f, style = null) {
   $$(".ex").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fig === f.key)));
   $(".style-pick").innerHTML = f.items.length > 1 ? f.items.map((x) => `<button type="button" role="radio" aria-checked="${x.id === e.id}" data-id="${esc(x.id)}"><i class="st st-${x.style}"></i>${esc(STYLE_INFO[x.style]?.name || x.style)}</button>`).join("") : "";
   $(".style-pick").onclick = (ev) => { const b = ev.target.closest("[data-id]"); if (b) openFigure(f, f.items.find((x) => x.id === b.dataset.id).style); };
-  load({ id: e.id, name: e.name, style: e.style });
+  const same = cur && cur.fig === f.key;
+  load({ id: e.id, name: e.name, style: e.style, fig: f.key }, same ? ["animator"] : null);
 }
 
-async function load(p) {
+const STAGES = [
+  { k: "transmuter", name: "Diagram Transmuter", doing: "Rebuilding the figure as SVG code", ms: 2600 },
+  { k: "planner", name: "Animation Planner", doing: "Ordering the steps and writing the narration", ms: 2600 },
+  { k: "animator", name: "Diagram Animator", doing: "Animating it in STYLE", ms: 2200 },
+];
+let runId = 0;
+
+function pipeline(host, p, dir, only) {
+  const id = ++runId;
+  const stages = STAGES.filter((x) => !only || only.includes(x.k));
+  const style = STYLE_INFO[p.style]?.name || p.style;
+  host.innerHTML = `<div class="pipe" aria-live="polite">
+      <div class="pipe-fig"><img src="${dir}/figure.png" alt=""><i class="pipe-scan"></i></div>
+      <div class="pipe-side">
+        <p class="pipe-h"><b>Animating ${esc(p.name)}</b><span class="pipe-pc">0%</span></p>
+        <span class="pipe-bar"><i></i></span>
+        <ol class="pipe-stages">${stages.map((x) => `<li data-k="${x.k}" class="wait">
+          <img src="static/img/modules/${x.k}.webp" alt="" width="44" height="44">
+          <span class="pipe-txt"><b>${x.name}</b><small>Waiting</small><em><i></i></em></span>
+          <span class="pipe-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>`).join("")}</ol>
+      </div></div>`;
+  const total = stages.reduce((a, x) => a + x.ms, 0);
+  const lis = $$(".pipe-stages li", host), bar = $(".pipe-bar i", host), pc = $(".pipe-pc", host), fig = $(".pipe-fig", host);
+  return new Promise((resolve) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      if (id !== runId) return resolve(false);
+      const t = Math.min(total, now - t0);
+      let at = 0;
+      stages.forEach((x, i) => {
+        const f = Math.max(0, Math.min(1, (t - at) / x.ms)), li = lis[i];
+        const state = f >= 1 ? "done" : f > 0 ? "now" : "wait";
+        if (li.className !== state) {
+          li.className = state;
+          $("small", li).textContent = state === "done" ? "Done" : state === "now" ? x.doing.replace("STYLE", style) : "Waiting";
+          if (state === "now") fig.dataset.k = x.k;
+        }
+        $("em i", li).style.width = `${(f * 100).toFixed(1)}%`;
+        at += x.ms;
+      });
+      bar.style.width = `${(t / total * 100).toFixed(1)}%`;
+      pc.textContent = `${Math.round(t / total * 100)}%`;
+      if (t < total) requestAnimationFrame(tick); else setTimeout(() => resolve(id === runId), 350);
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
+async function load(p, only = null) {
   $$(".cur-name").forEach((b) => (b.textContent = p.name));
   player?.destroy();
+  player = null; cur = null;
   const host = $(".player-host");
-  host.innerHTML = `<div class="player-empty">Loading…</div>`;
+  const dir = `${DATA}/p/${encodeURIComponent(p.id)}`;
+  $(".meta").innerHTML = `<b>${esc(p.name)}</b><span>${esc(STYLE_INFO[p.style]?.name || p.style)} · animating…</span>`;
   try {
-    const dir = `${DATA}/p/${encodeURIComponent(p.id)}`;
-    const state = await api(`${dir}/state.json`);
+    const got = api(`${dir}/state.json`);
+    got.catch(() => {});
+    if (!(await pipeline(host, p, dir, only))) return;
+    const state = await got;
     cur = { ...p, state, svg: `${dir}/animation.svg`, diagram: `${dir}/diagram.svg` };
     host.innerHTML = "";
     player = animPlayer(host, cur.svg, () => cur.state, { autoplay: true });
@@ -126,7 +179,7 @@ function progress(card) {
 }
 
 async function run(kind) {
-  if (!cur) return toast("Pick an example first.");
+  if (!cur) return toast(runId ? "One moment: the animation is still being made." : "Pick an example first.");
   if (busy) return toast("One moment: something else is being made.");
   const card = $(`.xo[data-x="${kind.split("-")[0]}"]`);
   const base = EX.fileBase(cur.name);
@@ -179,8 +232,37 @@ function wire() {
   });
 }
 
+function uploadSwitch() {
+  const sw = $(".own-sw");
+  if (!sw) return;
+  const opts = $$("[data-up]", sw), btn = $(".own-btn"), label = $(".own-l");
+  const set = (v, focus = false) => {
+    sw.dataset.v = v;
+    opts.forEach((o) => { const on = o.dataset.up === v; o.setAttribute("aria-checked", String(on)); o.tabIndex = on ? 0 : -1; if (on && focus) o.focus(); });
+    btn.dataset.kind = v;
+    label.textContent = v === "paper" ? "Upload your paper" : "Upload your figure";
+  };
+  opts.forEach((o) => {
+    o.addEventListener("click", () => set(o.dataset.up));
+    o.addEventListener("keydown", (e) => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) { e.preventDefault(); set(sw.dataset.v === "figure" ? "paper" : "figure", true); } });
+  });
+  let drag = null;
+  sw.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, moved: false }; sw.setPointerCapture(e.pointerId); });
+  sw.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const r = sw.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    if (Math.abs(e.clientX - drag.x) > 4) { drag.moved = true; sw.classList.add("drag"); sw.style.setProperty("--f", f.toFixed(3)); }
+  });
+  const end = (e) => {
+    if (!drag) return;
+    const r = sw.getBoundingClientRect(); set((e.clientX - r.left) / r.width > 0.5 ? "paper" : "figure");
+    sw.classList.remove("drag"); sw.style.removeProperty("--f"); drag = null;
+  };
+  sw.addEventListener("pointerup", end); sw.addEventListener("pointercancel", end);
+}
+
 (async () => {
-  exportBar(); dropdowns(); page(); wire();
+  uploadSwitch(); exportBar(); dropdowns(); page(); wire();
   try { examples = await api(`${DATA}/examples.json`); } catch { examples = []; }
   renderExamples();
   if (location.search) history.replaceState(null, "", location.pathname + location.hash);
