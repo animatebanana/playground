@@ -39,7 +39,7 @@ export const FILMS = {
   },
 };
 const ORDER = ["ppt", "mp4", "html"];
-const src = (x, ext) => `static/media/films/${x}.${ext}?v=13`;
+const src = (x, ext) => `static/media/films/${x}.${ext}?v=14`;
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 
 const box = $("#xs");
@@ -47,7 +47,7 @@ if (box) start();
 
 async function start() {
   let marks = {};
-  try { marks = await (await fetch("static/media/films/films.json?v=13")).json(); } catch {  }
+  try { marks = await (await fetch("static/media/films/films.json?v=14")).json(); } catch {  }
   const v = $("video", box), bar = $(".xs-bar", box), list = $(".xs-steps", box), pp = $(".xs-pp", box);
   const tabs = $$(".xt [role=tab]");
   let x = null, user = false, inView = false;
