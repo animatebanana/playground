@@ -1,0 +1,66 @@
+{
+ "arxiv": "1908.01447",
+ "title": "Cross-lingual Text-independent Speaker Verification using Unsupervised Adversarial Discriminative Domain Adaptation",
+ "pageAspect": 0.7727,
+ "pages": [
+  "p00.jpg",
+  "p01.jpg",
+  "p02.jpg",
+  "p03.jpg",
+  "p04.jpg"
+ ],
+ "totalPages": 5,
+ "figures": [
+  {
+   "num": 1,
+   "page": 1,
+   "src": "f1.jpg",
+   "aspect": 2.1763,
+   "box": [
+    0.085,
+    0.0859,
+    0.4052,
+    0.1566
+   ]
+  },
+  {
+   "num": 2,
+   "page": 1,
+   "src": "f2.jpg",
+   "aspect": 2.197,
+   "box": [
+    0.5131,
+    0.0859,
+    0.402,
+    0.1566
+   ]
+  },
+  {
+   "num": 3,
+   "page": 3,
+   "src": "f3.jpg",
+   "aspect": 1.5651,
+   "box": [
+    0.0882,
+    0.7096,
+    0.3987,
+    0.1705
+   ]
+  },
+  {
+   "num": 4,
+   "page": 3,
+   "src": "f4.jpg",
+   "aspect": 2.3537,
+   "box": [
+    0.5,
+    0.0833,
+    0.4248,
+    0.1591
+   ]
+  }
+ ],
+ "pick": 2,
+ "caption": "Fig. 2: Overview of the proposed Adversarial Discriminative Do- main Adaptation (ADDA) approach. Source DNN encoder is fixed during the adversarial adaptation.",
+ "methodWords": 994
+}

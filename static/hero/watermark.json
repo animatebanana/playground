@@ -1,0 +1,356 @@
+{
+ "example": "0dde6f05e6_progressive_reveal",
+ "name": "Watermark segmentation",
+ "viewBox": [
+  0,
+  0,
+  1000,
+  350
+ ],
+ "steps": [
+  {
+   "box": [
+    28,
+    79,
+    164,
+    127
+   ],
+   "narrative": "The pipeline begins with an input image containing a watermark."
+  },
+  {
+   "box": [
+    218,
+    23,
+    255.8,
+    132
+   ],
+   "narrative": "The image is passed into the upper branch to a semantic segmentation model employing atrous convolution."
+  },
+  {
+   "box": [
+    390,
+    39,
+    145,
+    71
+   ],
+   "narrative": "This network produces an intermediate score map."
+  },
+  {
+   "box": [
+    535,
+    20,
+    243,
+    116
+   ],
+   "narrative": "Bi-linear interpolation is then applied to the score map to generate the interpolated feature map I."
+  },
+  {
+   "box": [
+    218,
+    177,
+    231.3,
+    133
+   ],
+   "narrative": "In parallel, the lower branch directs the input image to an image classification model, also using atrous convolution."
+  },
+  {
+   "box": [
+    391,
+    193,
+    146,
+    71
+   ],
+   "narrative": "The classification model outputs its own corresponding score map."
+  },
+  {
+   "box": [
+    537,
+    166,
+    240.2,
+    153
+   ],
+   "narrative": "From this score map, a thresholded binary image mask designated as w is constructed."
+  },
+  {
+   "box": [
+    749,
+    80,
+    228,
+    195
+   ],
+   "narrative": "Finally, the interpolated map and the binary image mask are combined to generate the target segmentation label."
+  }
+ ],
+ "parts": [
+  {
+   "id": "text_input_image",
+   "b": [
+    67.8,
+    79,
+    84.6,
+    17
+   ]
+  },
+  {
+   "id": "raster_input_image",
+   "b": [
+    28,
+    115,
+    164,
+    91
+   ]
+  },
+  {
+   "id": "text_dcnn_upper",
+   "b": [
+    290.8,
+    23,
+    40.5,
+    16
+   ]
+  },
+  {
+   "id": "raster_dcnn_upper",
+   "b": [
+    232,
+    42,
+    158,
+    84
+   ]
+  },
+  {
+   "id": "text_model_seg",
+   "b": [
+    256.2,
+    138,
+    217.5,
+    17
+   ]
+  },
+  {
+   "id": "text_score_map_upper",
+   "b": [
+    461,
+    39,
+    58.4,
+    14
+   ]
+  },
+  {
+   "id": "raster_score_map_upper",
+   "b": [
+    444,
+    55,
+    91,
+    55
+   ]
+  },
+  {
+   "id": "text_bilinear",
+   "b": [
+    608.6,
+    20,
+    122.9,
+    15
+   ]
+  },
+  {
+   "id": "raster_bilinear",
+   "b": [
+    589,
+    39,
+    166,
+    97
+   ]
+  },
+  {
+   "id": "text_dcnn_lower",
+   "b": [
+    291.8,
+    177,
+    40.5,
+    16
+   ]
+  },
+  {
+   "id": "raster_dcnn_lower",
+   "b": [
+    233,
+    196,
+    158,
+    84
+   ]
+  },
+  {
+   "id": "text_model_cls",
+   "b": [
+    256.7,
+    293,
+    192.5,
+    17
+   ]
+  },
+  {
+   "id": "text_score_map_lower",
+   "b": [
+    465,
+    193,
+    58.4,
+    14
+   ]
+  },
+  {
+   "id": "raster_score_map_lower",
+   "b": [
+    447,
+    208,
+    90,
+    56
+   ]
+  },
+  {
+   "id": "text_mask_title",
+   "b": [
+    610.1,
+    167,
+    120.8,
+    16
+   ]
+  },
+  {
+   "id": "rect_binary_mask",
+   "b": [
+    593,
+    188,
+    156,
+    102
+   ]
+  },
+  {
+   "id": "math_w_formula",
+   "b": [
+    606.8,
+    300,
+    126.4,
+    19
+   ]
+  },
+  {
+   "id": "text_seg_label",
+   "b": [
+    814.4,
+    80,
+    151.2,
+    19
+   ]
+  },
+  {
+   "id": "raster_seg_label",
+   "b": [
+    811,
+    114,
+    166,
+    92
+   ]
+  },
+  {
+   "id": "var_I",
+   "b": [
+    769,
+    106,
+    9,
+    19
+   ]
+  },
+  {
+   "id": "var_w",
+   "b": [
+    764,
+    166,
+    13.2,
+    19
+   ]
+  },
+  {
+   "id": "math_loss",
+   "b": [
+    851.1,
+    218,
+    82.3,
+    20
+   ]
+  },
+  {
+   "id": "math_S_formula",
+   "b": [
+    826.8,
+    256,
+    137.5,
+    19
+   ]
+  },
+  {
+   "id": "edge_input_to_dcnn_upper",
+   "b": [
+    218,
+    87,
+    14,
+    45
+   ]
+  },
+  {
+   "id": "edge_input_to_dcnn_lower",
+   "b": [
+    218,
+    190,
+    15,
+    44
+   ]
+  },
+  {
+   "id": "edge_bilinear_to_seg",
+   "b": [
+    755,
+    82,
+    52,
+    59
+   ]
+  },
+  {
+   "id": "edge_mask_to_seg",
+   "b": [
+    749,
+    165,
+    58,
+    71
+   ]
+  }
+ ],
+ "code": [
+  "<svg viewBox=\"0 0 1000 350\">",
+  "  <text id=\"text_input_image\" x=\"110\" y=\"93\">Input Image</text>",
+  "  <g id=\"raster_input_image\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_dcnn_upper\" x=\"311\" y=\"36\">DCNN</text>",
+  "  <g id=\"raster_dcnn_upper\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_model_seg\" x=\"365\" y=\"152\">Semantic Segmentati\u2026</text>",
+  "  <text id=\"text_score_map_upper\" x=\"490\" y=\"50\">Score map</text>",
+  "  <g id=\"raster_score_map_upper\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_bilinear\" x=\"670\" y=\"32\">Bi-linear Interpola\u2026</text>",
+  "  <g id=\"raster_bilinear\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_dcnn_lower\" x=\"312\" y=\"190\">DCNN</text>",
+  "  <g id=\"raster_dcnn_lower\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_model_cls\" x=\"353\" y=\"307\">Image Classificatio\u2026</text>",
+  "  <text id=\"text_score_map_lower\" x=\"494\" y=\"204\">Score map</text>",
+  "  <g id=\"raster_score_map_lower\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"text_mask_title\" x=\"670\" y=\"180\">Binary Image Mask</text>",
+  "  <rect id=\"rect_binary_mask\" x=\"593\" y=\"188\" width=\"156\" height=\"102\" fill=\"#8b111a\"/>",
+  "  <text id=\"math_w_formula\" x=\"670\" y=\"315\">w = 1 {\u2211 I(i,j) \u2265 t}</text>",
+  "  <text id=\"text_seg_label\" x=\"890\" y=\"95\">Segmentation Label</text>",
+  "  <g id=\"raster_seg_label\"><image href=\"data:image/png;base64,\u2026\"/></g>",
+  "  <text id=\"var_I\" x=\"770\" y=\"121\">I</text>",
+  "  <text id=\"var_w\" x=\"764\" y=\"181\">w</text>",
+  "  <text id=\"math_loss\" x=\"892\" y=\"234\">\u2112 = w \u2299 S</text>",
+  "  <text id=\"math_S_formula\" x=\"896\" y=\"271\">S(i,j) = 1 {I(i,j) \u2026</text>",
+  "</svg>"
+ ]
+}

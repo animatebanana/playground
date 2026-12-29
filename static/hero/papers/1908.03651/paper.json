@@ -1,0 +1,93 @@
+{
+ "arxiv": "1908.03651",
+ "title": "A Distraction Score for Watermarks",
+ "pageAspect": 0.7727,
+ "pages": [
+  "p00.jpg",
+  "p01.jpg",
+  "p02.jpg",
+  "p03.jpg",
+  "p04.jpg",
+  "p05.jpg",
+  "p06.jpg",
+  "p07.jpg"
+ ],
+ "totalPages": 14,
+ "figures": [
+  {
+   "num": 1,
+   "page": 1,
+   "src": "f1.jpg",
+   "aspect": 2.9221,
+   "box": [
+    0.0913,
+    0.109,
+    0.7993,
+    0.2081
+   ]
+  },
+  {
+   "num": 2,
+   "page": 2,
+   "src": "f2.jpg",
+   "aspect": 5.0562,
+   "box": [
+    0.0863,
+    0.111,
+    0.8044,
+    0.1192
+   ]
+  },
+  {
+   "num": 3,
+   "page": 3,
+   "src": "f3.jpg",
+   "aspect": 1.75,
+   "box": [
+    0.5212,
+    0.0909,
+    0.348,
+    0.1515
+   ]
+  },
+  {
+   "num": 4,
+   "page": 5,
+   "src": "f4.jpg",
+   "aspect": 2.213,
+   "box": [
+    0.5057,
+    0.1654,
+    0.3856,
+    0.1351
+   ]
+  },
+  {
+   "num": 5,
+   "page": 6,
+   "src": "f5.jpg",
+   "aspect": 2.3733,
+   "box": [
+    0.085,
+    0.0909,
+    0.3824,
+    0.1212
+   ]
+  },
+  {
+   "num": 6,
+   "page": 7,
+   "src": "f6.jpg",
+   "aspect": 0.7048,
+   "box": [
+    0.0923,
+    0.0884,
+    0.71,
+    0.7828
+   ]
+  }
+ ],
+ "pick": 1,
+ "caption": "Figure 1: Diagram of the proposed hybrid model. A watermarked image is input to the image segmentation and classification models based on the DeepLab architecture [7]. binary image mask (w) is a black or white image based on the number of pixels is below or above (t). The final segmentation label (L) is obtained by taking inner product of the binary image mask w and segmentation map S where S is a binary image obtained by thresholding (p) score map I.",
+ "methodWords": 1525
+}

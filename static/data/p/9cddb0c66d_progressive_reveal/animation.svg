@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" height="100%">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0090d0"/>
+    </marker>
+    <style>
+      #node_begin, #edge_begin_to_get_n, #node_get_n, #edge_get_n_to_decision, #node_decision, #edge_decision_to_yes, #node_yes, #edge_yes_to_even, #node_even, #edge_even_to_stop, #edge_decision_to_no, #node_no, #edge_no_to_odd, #node_odd, #edge_odd_to_stop, #node_stop {
+        opacity: 0;
+        animation-name: fadeIn;
+        animation-duration: 0.5s;
+        animation-fill-mode: forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      #node_begin, #edge_begin_to_get_n { animation-delay: 0s; }
+      #node_get_n, #edge_get_n_to_decision { animation-delay: 0.5s; }
+      #node_decision, #edge_decision_to_yes { animation-delay: 1s; }
+      #node_yes, #edge_yes_to_even { animation-delay: 1.5s; }
+      #node_even, #edge_even_to_stop { animation-delay: 2s; }
+      #edge_decision_to_no { animation-delay: 2.5s; }
+      #node_no, #edge_no_to_odd { animation-delay: 3s; }
+      #node_odd, #edge_odd_to_stop { animation-delay: 3.5s; }
+      #node_stop { animation-delay: 4s; }
+
+      #narr_ts1, #narr_ts2, #narr_ts3, #narr_ts4, #narr_ts5, #narr_ts6, #narr_ts7, #narr_ts8, #narr_ts9 {
+        opacity: 0;
+      }
+
+      @keyframes narrShowHide {
+        0% { opacity: 1; }
+        99.99% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      @keyframes narrShowFinal {
+        0%, 100% { opacity: 1; }
+      }
+
+      #narr_ts1 { animation: narrShowHide 0.5s 0s forwards; }
+      #narr_ts2 { animation: narrShowHide 0.5s 0.5s forwards; }
+      #narr_ts3 { animation: narrShowHide 0.5s 1s forwards; }
+      #narr_ts4 { animation: narrShowHide 0.5s 1.5s forwards; }
+      #narr_ts5 { animation: narrShowHide 0.5s 2s forwards; }
+      #narr_ts6 { animation: narrShowHide 0.5s 2.5s forwards; }
+      #narr_ts7 { animation: narrShowHide 0.5s 3s forwards; }
+      #narr_ts8 { animation: narrShowHide 0.5s 3.5s forwards; }
+      #narr_ts9 { animation: narrShowFinal 0.5s 4s forwards; }
+    </style>
+  </defs>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+
+  
+  
+  
+  
+
+  <g>
+    <path id="edge_begin_to_get_n" data-id="edge_begin_to_get_n" data-class="edge" data-source="node_begin" data-target="node_get_n" d="M 400 114 L 400 155" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <path id="edge_get_n_to_decision" data-id="edge_get_n_to_decision" data-class="edge" data-source="node_get_n" data-target="node_decision" d="M 400 219 L 400 233" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <path id="edge_decision_to_yes" data-id="edge_decision_to_yes" data-class="edge" data-source="node_decision" data-target="node_yes" d="M 315 265 L 214 265" fill="none" stroke="#0090d0" stroke-width="1.5"/>
+
+    <path id="edge_yes_to_even" data-id="edge_yes_to_even" data-class="edge" data-source="node_yes" data-target="node_even" d="M 186 265 L 168 265 L 168 320" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <path id="edge_decision_to_no" data-id="edge_decision_to_no" data-class="edge" data-source="node_decision" data-target="node_no" d="M 485 265 L 632 265 L 632 273" fill="none" stroke="#0090d0" stroke-width="1.5"/>
+
+    <path id="edge_no_to_odd" data-id="edge_no_to_odd" data-class="edge" data-source="node_no" data-target="node_odd" d="M 632 291 L 632 320" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <path id="edge_even_to_stop" data-id="edge_even_to_stop" data-class="edge" data-source="node_even" data-target="node_stop" d="M 168 384 L 168 462 L 323 462" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <path id="edge_odd_to_stop" data-id="edge_odd_to_stop" data-class="edge" data-source="node_odd" data-target="node_stop" d="M 632 384 L 632 462 L 477 462" fill="none" stroke="#0090d0" stroke-width="1.5" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="node_begin" data-id="node_begin" data-class="standalone_node" data-parent="root">
+    <rect x="316" y="52" width="168" height="62" rx="31" ry="31" fill="#d8006f"/>
+    <text x="400" y="89" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18px" font-weight="500" text-anchor="middle">Begin</text>
+  </g>
+
+  <g id="node_get_n" data-id="node_get_n" data-class="standalone_node" data-parent="root">
+    <polygon points="325,157 495,157 465,219 295,219" fill="#ee8c00"/>
+    <text x="400" y="193" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16px" text-anchor="middle">Get n</text>
+  </g>
+
+  <g id="node_decision" data-id="node_decision" data-class="standalone_node" data-parent="root">
+    <polygon points="400,235 485,265 400,295 315,265" fill="#d8006f"/>
+    <text x="400" y="271" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16px" text-anchor="middle">n%2==0</text>
+  </g>
+
+  <text id="node_yes" data-id="node_yes" data-class="standalone_node" data-parent="root" x="200" y="270" fill="#0090d0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14px" text-anchor="middle">Yes</text>
+
+  <text id="node_no" data-id="node_no" data-class="standalone_node" data-parent="root" x="632" y="287" fill="#0090d0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14px" text-anchor="middle">No</text>
+
+  <g id="node_even" data-id="node_even" data-class="standalone_node" data-parent="root">
+    <rect x="92" y="322" width="152" height="62" fill="#0099d8"/>
+    <text x="168" y="359" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18px" font-weight="500" text-anchor="middle">Even</text>
+  </g>
+
+  <g id="node_odd" data-id="node_odd" data-class="standalone_node" data-parent="root">
+    <rect x="556" y="322" width="152" height="62" fill="#0099d8"/>
+    <text x="632" y="359" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18px" font-weight="500" text-anchor="middle">Odd</text>
+  </g>
+
+  <g id="node_stop" data-id="node_stop" data-class="standalone_node" data-parent="root">
+    <rect x="325" y="431" width="150" height="62" rx="31" ry="31" fill="#d8006f"/>
+    <text x="400" y="468" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18px" font-weight="500" text-anchor="middle">Stop</text>
+  </g>
+
+  <g id="narration_banner">
+    <rect x="20" y="508" width="760" height="44" rx="8" ry="8" fill="#f3f4f6" stroke="#e5e7eb" stroke-width="1"/>
+    <text id="narr_ts1" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">The flowchart begins at the start node.</text>
+    <text id="narr_ts2" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">Next, it gets the value of n.</text>
+    <text id="narr_ts3" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">The process checks if n modulo 2 equals zero.</text>
+    <text id="narr_ts4" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">If the condition is met, it follows the yes branch.</text>
+    <text id="narr_ts5" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">The output is labeled as even before moving toward the end.</text>
+    <text id="narr_ts6" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">Alternatively, if the condition is not met, it follows the no branch.</text>
+    <text id="narr_ts7" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">The flow proceeds along the negative path.</text>
+    <text id="narr_ts8" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">The output is labeled as odd.</text>
+    <text id="narr_ts9" x="400" y="535" fill="#111827" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15px" font-weight="500" text-anchor="middle">Finally, both paths converge at the stop node.</text>
+  </g>
+</svg>

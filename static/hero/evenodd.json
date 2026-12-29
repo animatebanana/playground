@@ -1,0 +1,215 @@
+{
+ "example": "9cddb0c66d_progressive_reveal",
+ "name": "Even / odd flowchart",
+ "viewBox": [
+  0,
+  0,
+  800,
+  500
+ ],
+ "steps": [
+  {
+   "box": [
+    316,
+    57.5,
+    168,
+    100.1
+   ],
+   "narrative": "The flowchart begins at the start node."
+  },
+  {
+   "box": [
+    295,
+    159.6,
+    200,
+    73.9
+   ],
+   "narrative": "Next, it gets the value of n."
+  },
+  {
+   "box": [
+    214,
+    235.4,
+    271,
+    58.3
+   ],
+   "narrative": "The process checks if n modulo 2 equals zero."
+  },
+  {
+   "box": [
+    168,
+    255,
+    41.9,
+    63.1
+   ],
+   "narrative": "If the condition is met, it follows the yes branch."
+  },
+  {
+   "box": [
+    92,
+    320,
+    231,
+    136.1
+   ],
+   "narrative": "The output is labeled as even before moving toward the end."
+  },
+  {
+   "box": [
+    485,
+    264.6,
+    147,
+    7.8
+   ],
+   "narrative": "Alternatively, if the condition is not met, it follows the no branch."
+  },
+  {
+   "box": [
+    622.7,
+    271.5,
+    18.7,
+    46.5
+   ],
+   "narrative": "The flow proceeds along the negative path."
+  },
+  {
+   "box": [
+    477,
+    320,
+    231,
+    136.1
+   ],
+   "narrative": "The output is labeled as odd."
+  },
+  {
+   "box": [
+    325,
+    426,
+    150,
+    60.3
+   ],
+   "narrative": "Finally, both paths converge at the stop node."
+  }
+ ],
+ "parts": [
+  {
+   "id": "edge_yes_to_even",
+   "b": [
+    168,
+    264.6,
+    18,
+    53.5
+   ]
+  },
+  {
+   "id": "edge_decision_to_no",
+   "b": [
+    485,
+    264.6,
+    147,
+    7.8
+   ]
+  },
+  {
+   "id": "edge_even_to_stop",
+   "b": [
+    168,
+    380.3,
+    155,
+    75.8
+   ]
+  },
+  {
+   "id": "edge_odd_to_stop",
+   "b": [
+    477,
+    380.3,
+    155,
+    75.8
+   ]
+  },
+  {
+   "id": "node_begin",
+   "b": [
+    316,
+    57.5,
+    168,
+    60.3
+   ]
+  },
+  {
+   "id": "node_get_n",
+   "b": [
+    295,
+    159.6,
+    200,
+    60.3
+   ]
+  },
+  {
+   "id": "node_decision",
+   "b": [
+    315,
+    235.4,
+    170,
+    58.3
+   ]
+  },
+  {
+   "id": "node_yes",
+   "b": [
+    189.5,
+    255,
+    20.3,
+    17.8
+   ]
+  },
+  {
+   "id": "node_no",
+   "b": [
+    622.7,
+    271.5,
+    18.7,
+    17.8
+   ]
+  },
+  {
+   "id": "node_even",
+   "b": [
+    92,
+    320,
+    152,
+    60.3
+   ]
+  },
+  {
+   "id": "node_odd",
+   "b": [
+    556,
+    320,
+    152,
+    60.3
+   ]
+  },
+  {
+   "id": "node_stop",
+   "b": [
+    325,
+    426,
+    150,
+    60.3
+   ]
+  }
+ ],
+ "code": [
+  "<svg viewBox=\"0 0 800 500\">",
+  "  <g id=\"node_begin\">\u2026</g>",
+  "  <g id=\"node_get_n\">\u2026</g>",
+  "  <g id=\"node_decision\">\u2026</g>",
+  "  <text id=\"node_yes\" x=\"200\" y=\"270\">Yes</text>",
+  "  <text id=\"node_no\" x=\"632\" y=\"287\">No</text>",
+  "  <g id=\"node_even\">\u2026</g>",
+  "  <g id=\"node_odd\">\u2026</g>",
+  "  <g id=\"node_stop\">\u2026</g>",
+  "</svg>"
+ ]
+}

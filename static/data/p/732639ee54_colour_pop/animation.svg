@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="570" viewBox="0 0 480 570">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+    <style>
+      #node_start,
+      #edge_start_to_input_numbers,
+      #node_input_numbers,
+      #edge_input_numbers_to_decision,
+      #node_perform_operation,
+      #label_no,
+      #edge_decision_to_input_latest,
+      #node_input_latest,
+      #edge_input_latest_to_total,
+      #node_total_calc,
+      #edge_loopback,
+      #label_yes,
+      #edge_decision_to_average,
+      #node_find_average,
+      #edge_average_to_output_total,
+      #node_output_total,
+      #edge_output_total_to_print_result,
+      #node_print_result,
+      #edge_print_result_to_stop,
+      #node_stop {
+        filter: grayscale(100%) opacity(0.4);
+        animation-name: colorPop;
+        animation-duration: 0.5s;
+        animation-fill-mode: forwards;
+      }
+
+      @keyframes colorPop {
+        to {
+          filter: grayscale(0%) opacity(1);
+        }
+      }
+
+      #node_start,
+      #edge_start_to_input_numbers {
+        animation-delay: 0s;
+      }
+
+      #node_input_numbers,
+      #edge_input_numbers_to_decision {
+        animation-delay: 3.0s;
+      }
+
+      #node_perform_operation {
+        animation-delay: 6.5s;
+      }
+
+      #label_no,
+      #edge_decision_to_input_latest {
+        animation-delay: 10.0s;
+      }
+
+      #node_input_latest,
+      #edge_input_latest_to_total {
+        animation-delay: 12.5s;
+      }
+
+      #node_total_calc,
+      #edge_loopback {
+        animation-delay: 15.5s;
+      }
+
+      #label_yes,
+      #edge_decision_to_average {
+        animation-delay: 19.5s;
+      }
+
+      #node_find_average,
+      #edge_average_to_output_total {
+        animation-delay: 22.0s;
+      }
+
+      #node_output_total,
+      #edge_output_total_to_print_result {
+        animation-delay: 25.0s;
+      }
+
+      #node_print_result,
+      #edge_print_result_to_stop {
+        animation-delay: 28.5s;
+      }
+
+      #node_stop {
+        animation-delay: 31.5s;
+      }
+
+      #narration_banner text {
+        opacity: 0;
+      }
+
+      @keyframes bannerStep {
+        0%, 99.9% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes bannerFinal {
+        0%, 100% {
+          opacity: 1;
+        }
+      }
+
+      #narr_ts1 {
+        animation: bannerStep 3.0s forwards;
+        animation-delay: 0s;
+      }
+
+      #narr_ts2 {
+        animation: bannerStep 3.5s forwards;
+        animation-delay: 3.0s;
+      }
+
+      #narr_ts3 {
+        animation: bannerStep 3.5s forwards;
+        animation-delay: 6.5s;
+      }
+
+      #narr_ts4 {
+        animation: bannerStep 2.5s forwards;
+        animation-delay: 10.0s;
+      }
+
+      #narr_ts5 {
+        animation: bannerStep 3.0s forwards;
+        animation-delay: 12.5s;
+      }
+
+      #narr_ts6 {
+        animation: bannerStep 4.0s forwards;
+        animation-delay: 15.5s;
+      }
+
+      #narr_ts7 {
+        animation: bannerStep 2.5s forwards;
+        animation-delay: 19.5s;
+      }
+
+      #narr_ts8 {
+        animation: bannerStep 3.0s forwards;
+        animation-delay: 22.0s;
+      }
+
+      #narr_ts9 {
+        animation: bannerStep 3.5s forwards;
+        animation-delay: 25.0s;
+      }
+
+      #narr_ts10 {
+        animation: bannerStep 3.0s forwards;
+        animation-delay: 28.5s;
+      }
+
+      #narr_ts11 {
+        animation: bannerFinal 2.5s forwards;
+        animation-delay: 31.5s;
+      }
+    </style>
+  </defs>
+
+  <g>
+    <line id="edge_start_to_input_numbers" data-id="edge_start_to_input_numbers" data-class="edge" data-source="node_start" data-target="node_input_numbers" x1="135" y1="63" x2="135" y2="92" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_input_numbers_to_decision" data-id="edge_input_numbers_to_decision" data-class="edge" data-source="node_input_numbers" data-target="node_perform_operation" x1="135" y1="142" x2="135" y2="172" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_decision_to_input_latest" data-id="edge_decision_to_input_latest" data-class="edge" data-source="node_perform_operation" data-target="node_input_latest" x1="135" y1="246" x2="135" y2="278" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_input_latest_to_total" data-id="edge_input_latest_to_total" data-class="edge" data-source="node_input_latest" data-target="node_total_calc" x1="135" y1="328" x2="135" y2="376" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <path id="edge_loopback" data-id="edge_loopback" data-class="edge" data-source="node_total_calc" data-target="node_perform_operation" d="M 65 401 L 30 401 L 30 209 L 77 209" fill="none" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_decision_to_average" data-id="edge_decision_to_average" data-class="edge" data-source="node_perform_operation" data-target="node_find_average" x1="193" y1="209" x2="270" y2="209" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_average_to_output_total" data-id="edge_average_to_output_total" data-class="edge" data-source="node_find_average" data-target="node_output_total" x1="340" y1="234" x2="340" y2="254" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_output_total_to_print_result" data-id="edge_output_total_to_print_result" data-class="edge" data-source="node_output_total" data-target="node_print_result" x1="340" y1="304" x2="340" y2="328" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+    
+    <line id="edge_print_result_to_stop" data-id="edge_print_result_to_stop" data-class="edge" data-source="node_print_result" data-target="node_stop" x1="340" y1="396" x2="340" y2="416" stroke="#000000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="node_start" data-id="node_start" data-class="standalone_node" data-parent="root">
+    <rect x="76" y="29" width="118" height="34" rx="17" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="135" y="51" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">Start</text>
+  </g>
+
+  <g id="node_input_numbers" data-id="node_input_numbers" data-class="standalone_node" data-parent="root">
+    <polygon points="83,92 205,92 187,142 65,142" fill="#ff0000" stroke="#000000" stroke-width="1.5"/>
+    <text x="135" y="112" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">INPUT</text>
+    <text x="135" y="129" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">numbers</text>
+  </g>
+
+  <g id="node_perform_operation" data-id="node_perform_operation" data-class="standalone_node" data-parent="root">
+    <polygon points="135,172 193,209 135,246 77,209" fill="#0070c0" stroke="#000000" stroke-width="1.5"/>
+    <text x="135" y="204" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">Perform</text>
+    <text x="135" y="220" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">operation</text>
+  </g>
+
+  <text id="label_no" data-id="label_no" data-class="text_node" data-parent="root" x="135" y="264" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">No</text>
+  <text id="label_yes" data-id="label_yes" data-class="text_node" data-parent="root" x="228" y="205" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">Yes</text>
+
+  <g id="node_input_latest" data-id="node_input_latest" data-class="standalone_node" data-parent="root">
+    <polygon points="83,278 205,278 187,328 65,328" fill="#ff0000" stroke="#000000" stroke-width="1.5"/>
+    <text x="135" y="307" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">INPUT latest</text>
+  </g>
+
+  <g id="node_total_calc" data-id="node_total_calc" data-class="standalone_node" data-parent="root">
+    <rect x="65" y="376" width="140" height="50" fill="#ffbf00" stroke="#000000" stroke-width="1.5"/>
+    <text x="135" y="405" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">total = total + latest</text>
+  </g>
+
+  <g id="node_find_average" data-id="node_find_average" data-class="standalone_node" data-parent="root">
+    <rect x="270" y="184" width="140" height="50" fill="#ffbf00" stroke="#000000" stroke-width="1.5"/>
+    <text x="340" y="213" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">Find Average</text>
+  </g>
+
+  <g id="node_output_total" data-id="node_output_total" data-class="standalone_node" data-parent="root">
+    <polygon points="256,254 436,254 418,304 238,304" fill="#00b050" stroke="#000000" stroke-width="1.5"/>
+    <text x="337" y="271" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">OUTPUT &#8220;The total</text>
+    <text x="337" y="285" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">of the numbers was</text>
+    <text x="337" y="299" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#000000">&#8220; + total</text>
+  </g>
+
+  <g id="node_print_result" data-id="node_print_result" data-class="standalone_node" data-parent="root">
+    <polygon points="256,328 438,328 414,396 232,396" fill="#00b050" stroke="#000000" stroke-width="1.5"/>
+    <text x="335" y="366" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">Print result</text>
+  </g>
+
+  <g id="node_stop" data-id="node_stop" data-class="standalone_node" data-parent="root">
+    <rect x="281" y="416" width="118" height="34" rx="17" ry="17" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="340" y="438" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#000000">Stop</text>
+  </g>
+
+  <g id="narration_banner">
+    <text id="narr_ts1" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The flow begins at the Start terminal and moves down</tspan>
+      <tspan x="50%" dy="1.3em">toward the first input block.</tspan>
+    </text>
+    <text id="narr_ts2" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The system processes the input labeled INPUT numbers</tspan>
+      <tspan x="50%" dy="1.3em">and continues downward to a decision diamond.</tspan>
+    </text>
+    <text id="narr_ts3" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">At the decision diamond, the process evaluates</tspan>
+      <tspan x="50%" dy="1.3em">whether to Perform operation.</tspan>
+    </text>
+    <text id="narr_ts4" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">Taking the No branch, the flow continues downward.</tspan>
+    </text>
+    <text id="narr_ts5" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">Execution enters the block to INPUT latest,</tspan>
+      <tspan x="50%" dy="1.3em">passing down to an arithmetic step.</tspan>
+    </text>
+    <text id="narr_ts6" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The total is updated by adding the latest value, and an</tspan>
+      <tspan x="50%" dy="1.3em">arrow loops back to the Perform operation decision.</tspan>
+    </text>
+    <text id="narr_ts7" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">Selecting the Yes path directs the sequence to the right.</tspan>
+    </text>
+    <text id="narr_ts8" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The workflow proceeds to the Find Average step,</tspan>
+      <tspan x="50%" dy="1.3em">followed by an arrow pointing down.</tspan>
+    </text>
+    <text id="narr_ts9" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">Next, the output block reports the total of the numbers</tspan>
+      <tspan x="50%" dy="1.3em">and routes downward.</tspan>
+    </text>
+    <text id="narr_ts10" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The flow passes through the Print result block</tspan>
+      <tspan x="50%" dy="1.3em">toward the conclusion.</tspan>
+    </text>
+    <text id="narr_ts11" x="50%" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#111827">
+      <tspan x="50%" dy="0">The sequence terminates at the final Stop node.</tspan>
+    </text>
+  </g>
+</svg>
