@@ -1012,3 +1012,8 @@ body:not(.has-anim) .watch-head { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .ch-st, .ch-go.ready { animation: none !important; } }
 .ch-fig { position: relative; overflow: hidden; }
 .ch-fig img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); max-width: none; max-height: none; object-fit: contain; }
+.hup-wrap { max-width: 480px; }
+.hup { gap: 10px 14px; padding: 14px 16px; }
+.hup-t b { font-size: 1rem; line-height: 1.25; white-space: nowrap; }
+.hup-k { margin-top: 7px; }
+@media (max-width: 480px) { .hup-t b { white-space: normal; font-size: 0.98rem; } }
