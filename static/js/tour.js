@@ -10,11 +10,11 @@ const root = $("#tour");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const SCENES = {
-  figure: { key: "evenodd", file: "even-odd.png", meta: "PNG · 141 KB", export: "mp4", saved: "even-odd.mp4 saved",
+  figure: { key: "evenodd", file: "even-odd.png", meta: "PNG · 141 KB", export: "mp4", saved: "Saved animation.mp4",
     chip: "<i>PNG</i>even-odd.png" },
-  pdf: { key: "watermark", paper: "1908.03651", file: "1908.03651.pdf", meta: "PDF · 9.3 MB", export: "pptx", saved: "watermarks.pptx saved",
+  pdf: { key: "watermark", paper: "1908.03651", file: "1908.03651.pdf", meta: "PDF · 9.3 MB", export: "pptx", saved: "Saved animation.pptx",
     chip: `<i class="pdf">PDF</i>Watermarks · Fig. 1<em>· with paper context</em>` },
-  arxiv: { key: "adda", paper: "1908.01447", link: "arxiv.org/abs/1908.01447", export: "ipdf", saved: "adda.pdf saved, interactive",
+  arxiv: { key: "adda", paper: "1908.01447", link: "arxiv.org/abs/1908.01447", export: "ipdf", saved: "Saved animation.pdf",
     chip: `<i class="arx">arXiv</i>1908.01447 · Fig. 2<em>· with paper context</em>` },
 };
 const HUES = 6;
