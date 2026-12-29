@@ -2,7 +2,7 @@
 
 import { animPlayer } from "./vendor/animplayer.js";
 import * as EX from "./exports.js?v=4";
-import { ORDER as STYLE_ORDER, STYLE_INFO, cropBanner } from "./styledemo.js";
+import { ORDER as STYLE_ORDER, STYLE_INFO, styleDemo, cropBanner } from "./styledemo.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -42,75 +42,96 @@ function renderExamples() {
   };
 }
 
-function openFigure(f, style = null) {
+function openFigure(f) {
   if (!f) return;
-  const e = f.items.find((x) => x.style === style) || f.items[0];
+  runId++;
+  player?.destroy(); player = null; cur = null;
+  document.body.classList.remove("has-anim");
   $$(".ex").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.fig === f.key)));
-  $(".style-pick").innerHTML = f.items.length > 1 ? f.items.map((x) => `<button type="button" role="radio" aria-checked="${x.id === e.id}" data-id="${esc(x.id)}"><i class="st st-${x.style}"></i>${esc(STYLE_INFO[x.style]?.name || x.style)}</button>`).join("") : "";
-  $(".style-pick").onclick = (ev) => { const b = ev.target.closest("[data-id]"); if (b) openFigure(f, f.items.find((x) => x.id === b.dataset.id).style); };
-  const same = cur && cur.fig === f.key;
-  load({ id: e.id, name: e.name, style: e.style, fig: f.key }, same ? ["animator"] : null);
+  $(".style-pick").innerHTML = "";
+  $(".meta").innerHTML = `<b>${esc(f.name)}</b><span>Choose an animation style</span>`;
+  const by = Object.fromEntries(f.items.map((x) => [x.style, x]));
+  const host = $(".player-host");
+  host.innerHTML = `<div class="choose">
+      <div class="ch-fig"><img src="${DATA}/p/${esc(f.items[0].id)}/figure.png" alt="${esc(f.name)}"></div>
+      <div class="ch-side">
+        <p class="ch-h"><b>Animation style</b><button type="button" class="btn btn-dark ch-go" disabled>Animate</button></p>
+        <ul class="ch-list" role="radiogroup" aria-label="Animation style">${ORDER.map((k) => `<li><button type="button" role="radio" class="ch-st" data-style="${k}" aria-checked="false"${by[k] ? "" : ' aria-disabled="true" tabindex="-1"'}>${styleDemo(k)}<b>${esc(STYLE_INFO[k].name)}</b></button></li>`).join("")}</ul>
+      </div></div>`;
+  let pick = null;
+  const go = $(".ch-go", host);
+  $(".ch-list", host).addEventListener("click", (e) => {
+    const b = e.target.closest(".ch-st");
+    if (!b || b.getAttribute("aria-disabled") === "true") return;
+    pick = by[b.dataset.style];
+    $$(".ch-st", host).forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+    go.disabled = false;
+    go.classList.add("ready");
+  });
+  go.addEventListener("click", () => { if (pick) load({ id: pick.id, name: pick.name, style: pick.style, fig: f.key }); });
 }
 
 const STAGES = [
-  { k: "transmuter", name: "Diagram Transmuter", doing: "Rebuilding the figure as SVG code", ms: 2600 },
-  { k: "planner", name: "Animation Planner", doing: "Ordering the steps and writing the narration", ms: 2600 },
-  { k: "animator", name: "Diagram Animator", doing: "Animating it in STYLE", ms: 2200 },
+  { k: "code", label: "Code", head: "Converting to code", ms: 2600 },
+  { k: "plan", label: "Plan", head: "Planning the sequence", ms: 2600 },
+  { k: "render", label: "Render", head: "Rendering the animation", ms: 2400 },
 ];
 let runId = 0;
 
-function pipeline(host, p, dir, only) {
+function pipeline(host) {
   const id = ++runId;
-  const stages = STAGES.filter((x) => !only || only.includes(x.k));
-  const style = STYLE_INFO[p.style]?.name || p.style;
-  host.innerHTML = `<div class="pipe" aria-live="polite">
-      <div class="pipe-fig"><img src="${dir}/figure.png" alt=""><i class="pipe-scan"></i></div>
-      <div class="pipe-side">
-        <p class="pipe-h"><b>Animating ${esc(p.name)}</b><span class="pipe-pc">0%</span></p>
-        <span class="pipe-bar"><i></i></span>
-        <ol class="pipe-stages">${stages.map((x) => `<li data-k="${x.k}" class="wait">
-          <img src="static/img/modules/${x.k}.webp" alt="" width="44" height="44">
-          <span class="pipe-txt"><b>${x.name}</b><small>Waiting</small><em><i></i></em></span>
-          <span class="pipe-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>`).join("")}</ol>
-      </div></div>`;
-  const total = stages.reduce((a, x) => a + x.ms, 0);
-  const lis = $$(".pipe-stages li", host), bar = $(".pipe-bar i", host), pc = $(".pipe-pc", host), fig = $(".pipe-fig", host);
+  host.innerHTML = `<div class="prog" aria-live="polite">
+      <div class="solo-label">${STAGES[0].head}</div>
+      <div class="pbar" data-stage="code" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="pbar-track"><div class="pbar-fill"></div><div class="pbar-rider"><img src="static/img/rider-code.png" alt=""></div></div>
+        <ol class="pbar-steps" aria-hidden="true">${STAGES.map((x) => `<li data-k="${x.k}">${x.label}</li>`).join("")}</ol>
+      </div>
+      <div class="solo-eta">Step 1 of ${STAGES.length}</div>
+    </div>`;
+  const pbar = $(".pbar", host), fill = $(".pbar-fill", host), rider = $(".pbar-rider", host), img = $("img", rider);
+  const label = $(".solo-label", host), eta = $(".solo-eta", host), lis = $$(".pbar-steps li", host);
+  const n = STAGES.length, total = STAGES.reduce((a, x) => a + x.ms, 0);
+  const ease = (x) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
   return new Promise((resolve) => {
     const t0 = performance.now();
+    let shown = -1;
     const tick = (now) => {
       if (id !== runId) return resolve(false);
       const t = Math.min(total, now - t0);
-      let at = 0;
-      stages.forEach((x, i) => {
-        const f = Math.max(0, Math.min(1, (t - at) / x.ms)), li = lis[i];
-        const state = f >= 1 ? "done" : f > 0 ? "now" : "wait";
-        if (li.className !== state) {
-          li.className = state;
-          $("small", li).textContent = state === "done" ? "Done" : state === "now" ? x.doing.replace("STYLE", style) : "Waiting";
-          if (state === "now") fig.dataset.k = x.k;
-        }
-        $("em i", li).style.width = `${(f * 100).toFixed(1)}%`;
-        at += x.ms;
-      });
-      bar.style.width = `${(t / total * 100).toFixed(1)}%`;
-      pc.textContent = `${Math.round(t / total * 100)}%`;
-      if (t < total) requestAnimationFrame(tick); else setTimeout(() => resolve(id === runId), 350);
+      let at = 0, k = n, inner = 1;
+      for (let i = 0; i < n; i++) { if (t < at + STAGES[i].ms) { k = i; inner = (t - at) / STAGES[i].ms; break; } at += STAGES[i].ms; }
+      const cur = Math.min(k, n - 1);
+      if (cur !== shown) {
+        shown = cur;
+        const st = STAGES[cur];
+        pbar.dataset.stage = st.k; img.src = `static/img/rider-${st.k}.png`;
+        label.textContent = st.head; eta.textContent = `Step ${cur + 1} of ${n}`;
+      }
+      lis.forEach((li, i) => { li.className = i < k ? "done" : i === k ? "run" : ""; });
+      const f = k >= n ? 1 : (k + ease(inner)) / n, full = f >= 0.999;
+      const slant = full ? 0 : STAGES[cur].k === "render" ? 8 : 30;
+      pbar.style.setProperty("--slant", `${slant}px`);
+      fill.style.width = full ? "100%" : `calc(${(f * 100).toFixed(2)}% + ${slant / 2}px)`;
+      const rw = rider.offsetWidth || 30;
+      rider.style.left = `clamp(${rw / 2 + 10}px, ${(f * 100).toFixed(2)}%, calc(100% - ${rw / 2 + 14}px))`;
+      pbar.setAttribute("aria-valuenow", String(Math.round(f * 100)));
+      if (t < total) requestAnimationFrame(tick); else setTimeout(() => resolve(id === runId), 500);
     };
     requestAnimationFrame(tick);
   });
 }
 
-async function load(p, only = null) {
+async function load(p) {
   $$(".cur-name").forEach((b) => (b.textContent = p.name));
   player?.destroy();
   player = null; cur = null;
   const host = $(".player-host");
   const dir = `${DATA}/p/${encodeURIComponent(p.id)}`;
-  $(".meta").innerHTML = `<b>${esc(p.name)}</b><span>${esc(STYLE_INFO[p.style]?.name || p.style)} · animating…</span>`;
+  $(".meta").innerHTML = `<b>${esc(p.name)}</b><span>${esc(STYLE_INFO[p.style]?.name || p.style)} · animating</span>`;
   try {
     const got = api(`${dir}/state.json`);
     got.catch(() => {});
-    if (!(await pipeline(host, p, dir, only))) return;
+    if (!(await pipeline(host))) return;
     const state = await got;
     cur = { ...p, state, svg: `${dir}/animation.svg`, diagram: `${dir}/diagram.svg` };
     host.innerHTML = "";
